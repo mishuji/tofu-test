@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise for Our Teacher</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background-color: #e9f5fb; /* Light blue background */
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #d35400; /* Orange color for the main heading */
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        .question {
+            margin: 20px 0;
+            background-color: #ffffff; /* White background for questions */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            border-left: 5px solid #3498db; /* Blue left border */
+        }
+        button {
+            background-color: #2ecc71; /* Green button */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        button:hover {
+            background-color: #27ae60; /* Darker green on hover */
+            transform: scale(1.05);
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            background-color: #f1f8e9; /* Light green background for options */
+            border-radius: 5px;
+            padding: 10px;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #3498db; /* Modern browsers support this for radio buttons */
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #7f8c8d; /* Grey color for footer text */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- First Page -->
+    <div id="first-page">
+        <h1>Are you ready, Ma'am?</h1>
+        <button onclick="goToSecondPage()">Yes, my tiny tots!</button>
+    </div>
+
+    <!-- Second Page -->
+    <div id="second-page" style="display: none;">
+        <h1>Welcome!</h1>
+        <audio autoplay>
+            <source src="memories.mp3" type="audio/mp3">
+            Your browser does not support the audio element.
+        </audio>
+        <div id="questions">
+            <div class="question">
+                <h2 style="color: #2980b9;">Question 1: Do you like Rupal "ma'am"</h2>
+                <div class="option">
+                    <input type="radio" name="q1" id="q1-option1" value="1">
+                    <label for="q1-option1">no</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q1" id="q1-option2" value="2">
+                    <label for="q1-option2">nahi</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q1" id="q1-option3" value="3">
+                    <label for="q1-option3">never</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q1" id="q1-option4" value="4">
+                    <label for="q1-option4">all of the above</label>
+                </div>
+                <input type="hidden" id="q1-option4" value="4"> <!-- Change this value to set the correct answer -->
+            </div>
+
+            <div class="question">
+                <h2 style="color: #2980b9;">Question 2: Is AVB a manipulative aunty</h2>
+                <div class="option">
+                    <input type="radio" name="q2" id="q2-option1" value="1">
+                    <label for="q2-option1">yes</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q2" id="q2-option2" value="2">
+                    <label for="q2-option2">haa</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q2" id="q2-option3" value="3">
+                    <label for="q2-option3">obviously</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q2" id="q2-option4" value="4">
+                    <label for="q2-option4">[ye bhi koi puchne ki baat hai</label>
+                </div>
+                <input type="hidden" id="q2-option4" value="4"> <!-- Change this value to set the correct answer -->
+            </div>
+
+            <div class="question">
+                <h2 style="color: #2980b9;">Question 3: apki fav line</h2>
+                <div class="option">
+                    <input type="radio" name="q3" id="q3-option1" value="1">
+                    <label for="q3-option1">if you make things hard for me i will make them worse for you</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q3" id="q3-option2" value="2">
+                    <label for="q3-option2">mandawali ka garbage</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q3" id="q3-option3" value="3">
+                    <label for="q3-option3">my tiny tots</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q3" id="q3-option4" value="4">
+                    <label for="q3-option4">internal mere haath mein hain</label>
+                </div>
+                <input type="hidden" id="q3-option1" value="1">
+                <input type="hidden" id="q3-option2" value="2">
+                <input type="hidden" id="q3-option3" value="3"> <!-- Change this value to set the correct answer -->
+                <input type="hidden" id="q3-option4" value="4">
+            </div>
+        </div>
+        <button onclick="confirmSubmission()">Submit</button>
+        <div class="footer">Thank you for participating!</div>
+    </div>
+
+    <script>
+        function goToSecondPage() {
+            document.getElementById('first-page').style.display = 'none';
+            document.getElementById('second-page').style.display = 'block';
+        }
+
+        function confirmSubmission() {
+            const confirmation = confirm("Are you sure, Ma'am?");
+            if (confirmation) {
+                let feedback = "Your answers:\n";
+                let correctCount = 0;
+
+                // Check answers for Question 1
+                const q1Answer = document.querySelector('input[name="q1"]:checked');
+                if (q1Answer) {
+                    const correctAnswerQ1 = document.getElementById('correct-answer-q1').value;
+                    if (q1Answer.value === correctAnswerQ1) {
+                        feedback += "Question 1: Correct\n";
+                        correctCount++;
+                    } else {
+                        feedback += "Question 1: Incorrect\n";
+                    }
+                }
+
+                // Check answers for Question 2
+                const q2Answer = document.querySelector('input[name="q2"]:checked');
+                if (q2Answer) {
+                    const correctAnswerQ2 = document.getElementById('correct-answer-q2').value;
+                    if (q2Answer.value === correctAnswerQ2) {
+                        feedback += "Question 2: Correct\n";
+                        correctCount++;
+                    } else {
+                        feedback += "Question 2: Incorrect\n";
+                    }
+                }
+
+
+                alert(feedback);
+            }
+        }
+    </script>
+
+</body>
+</html>
